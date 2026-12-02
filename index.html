@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Play Sudoku online with four difficulty levels, notes, hints and keyboard support."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="author" content="Paolo Gaetano" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sudoku" />
+    <meta
+      property="og:description"
+      content="A modern, accessible and multilingual Sudoku game with four difficulty levels."
+    />
+    <meta property="og:url" content="https://gpaol.github.io/sudoku/" />
+    <meta
+      property="og:image"
+      content="https://gpaol.github.io/sudoku/docs/screenshots/desktop-light.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Sudoku</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="icons/icon-192.png"
+      type="image/png"
+      sizes="192x192"
+    />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sudoku" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="stylesheet" href="css/styles.min.css" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var theme = localStorage.getItem("sudoku.theme");
+          if (theme === "light" || theme === "dark")
+            document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          /* Storage unavailable: fall back to system preference. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#board" data-i18n="skipToBoard"
+      >Skip to game board</a
+    >
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <h1 class="brand">
+          <svg
+            class="brand__logo"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect width="32" height="32" rx="8"></rect>
+            <path d="M11 5v22M21 5v22M5 11h22M5 21h22"></path>
+          </svg>
+          <span data-i18n="appTitle">Sudoku</span>
+        </h1>
+
+        <div class="header-actions">
+          <button
+            id="install-button"
+            class="icon-button"
+            type="button"
+            aria-label="Install app"
+            title="Install app"
+            data-i18n-aria-label="installApp"
+            data-i18n-title="installApp"
+            hidden
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+          </button>
+          <div id="language-picker" class="language-picker">
+            <button
+              id="language-button"
+              class="language-picker__button"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="language-list"
+            >
+              <img
+                id="language-flag"
+                class="language-flag"
+                src="images/flags/en.svg"
+                width="28"
+                height="20"
+                alt=""
+              />
+              <span id="language-name" lang="en">English</span>
+              <svg
+                class="language-picker__chevron"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <ul
+              id="language-list"
+              class="language-list"
+              role="listbox"
+              tabindex="-1"
+              data-i18n-aria-label="language"
+              aria-label="Language"
+              hidden
+            ></ul>
+          </div>
+
+          <button
+            id="theme-toggle"
+            class="icon-button"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            <svg
+              class="icon icon--moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg
+              class="icon icon--sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4.5" />
+              <path
+                d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="main">
+      <section class="game-panel" aria-labelledby="board-heading">
+        <h2 id="board-heading" class="visually-hidden" data-i18n="gameBoard">
+          Sudoku board
+        </h2>
+
+        <div class="status-bar">
+          <dl class="status-list">
+            <div class="status-item">
+              <dt data-i18n="difficulty">Difficulty</dt>
+              <dd id="difficulty-value" class="badge">—</dd>
+            </div>
+            <div class="status-item">
+              <dt data-i18n="mistakes">Mistakes</dt>
+              <dd id="mistakes-value">0/3</dd>
+            </div>
+            <div class="status-item">
+              <dt data-i18n="hints">Hints</dt>
+              <dd id="hints-value">0</dd>
+            </div>
+            <div class="status-item status-item--timer">
+              <dt data-i18n="time">Time</dt>
+              <dd><time id="timer-value" datetime="PT0S">00:00</time></dd>
+            </div>
+          </dl>
+          <button
+            id="pause-button"
+            class="icon-button icon-button--small"
+            type="button"
+            aria-label="Pause"
+            data-i18n-title="pause"
+            title="Pause"
+          >
+            <svg
+              class="icon icon--pause"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            </svg>
+            <svg
+              class="icon icon--play"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="board-wrapper">
+          <div
+            id="board"
+            class="board"
+            role="grid"
+            aria-labelledby="board-heading"
+            aria-describedby="board-instructions"
+          ></div>
+          <p
+            id="board-instructions"
+            class="visually-hidden"
+            data-i18n="boardInstructions"
+          >
+            Use the arrow keys to move, 1 to 9 to fill a cell, Delete to erase
+            and N to toggle notes.
+          </p>
+
+          <div id="pause-overlay" class="board-overlay" hidden>
+            <p class="board-overlay__title" data-i18n="paused">Game paused</p>
+            <button
+              id="resume-button"
+              class="button button--primary"
+              type="button"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span data-i18n="resume">Resume</span>
+            </button>
+          </div>
+
+          <div id="loading-overlay" class="board-overlay" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <p class="board-overlay__title" data-i18n="generating">
+              Generating puzzle…
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="visually-hidden" data-i18n="controls">
+          Game controls
+        </h2>
+
+        <div class="action-bar">
+          <button id="undo-button" class="action-button" type="button">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M9 14 4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+            <span data-i18n="undo">Undo</span>
+          </button>
+          <button id="erase-button" class="action-button" type="button">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M20 20H8.5L3.6 15.1a2 2 0 0 1 0-2.8l9.2-9.2a2 2 0 0 1 2.8 0l4.8 4.8a2 2 0 0 1 0 2.8L12 19"
+              />
+              <path d="m8 11 6 6" />
+            </svg>
+            <span data-i18n="erase">Erase</span>
+          </button>
+          <button
+            id="notes-button"
+            class="action-button"
+            type="button"
+            aria-pressed="false"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span data-i18n="notes">Notes</span>
+            <span class="action-button__state" aria-hidden="true"></span>
+          </button>
+          <button id="hint-button" class="action-button" type="button">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M9 18h6M10 22h4" />
+              <path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z" />
+            </svg>
+            <span data-i18n="hint">Hint</span>
+          </button>
+        </div>
+
+        <div
+          id="number-pad"
+          class="number-pad"
+          role="group"
+          aria-labelledby="number-pad-label"
+        >
+          <span
+            id="number-pad-label"
+            class="visually-hidden"
+            data-i18n="numberPad"
+            >Number pad</span
+          >
+        </div>
+
+        <label class="setting-switch" for="show-mistakes-toggle">
+          <span class="setting-switch__text">
+            <span class="setting-switch__label" data-i18n="showMistakes"
+              >Show mistakes</span
+            >
+            <span
+              id="show-mistakes-hint"
+              class="setting-switch__hint"
+              data-i18n="showMistakesHint"
+              >Highlight wrong numbers and count mistakes (max 3).</span
+            >
+          </span>
+          <input
+            id="show-mistakes-toggle"
+            class="setting-switch__input"
+            type="checkbox"
+            role="switch"
+            aria-describedby="show-mistakes-hint"
+            checked
+          />
+          <span class="setting-switch__track" aria-hidden="true"></span>
+        </label>
+
+        <button
+          id="new-game-button"
+          class="button button--primary button--block"
+          type="button"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span data-i18n="newGame">New game</span>
+        </button>
+
+        <details class="shortcuts">
+          <summary data-i18n="keyboardShortcuts">Keyboard shortcuts</summary>
+          <dl class="shortcuts__list">
+            <div>
+              <dt><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></dt>
+              <dd data-i18n="shortcutMove">Move between cells</dd>
+            </div>
+            <div>
+              <dt><kbd>1</kbd>–<kbd>9</kbd></dt>
+              <dd data-i18n="shortcutNumber">Enter a number</dd>
+            </div>
+            <div>
+              <dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt>
+              <dd data-i18n="shortcutPlaceDigit">Place the selected number</dd>
+            </div>
+            <div>
+              <dt><kbd>Esc</kbd></dt>
+              <dd data-i18n="shortcutClearDigit">Clear the selected number</dd>
+            </div>
+            <div>
+              <dt><kbd data-i18n="mouseWheel">Mouse wheel</kbd></dt>
+              <dd data-i18n="shortcutWheel">
+                Change the selected number or pick the eraser (over the board)
+              </dd>
+            </div>
+            <div>
+              <dt><kbd>Del</kbd> / <kbd>⌫</kbd></dt>
+              <dd data-i18n="shortcutErase">Erase the cell</dd>
+            </div>
+            <div>
+              <dt><kbd>N</kbd></dt>
+              <dd data-i18n="shortcutNotes">Toggle notes mode</dd>
+            </div>
+            <div>
+              <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt>
+              <dd data-i18n="shortcutUndo">Undo last move</dd>
+            </div>
+            <div>
+              <dt><kbd>H</kbd></dt>
+              <dd data-i18n="shortcutHint">Reveal a hint</dd>
+            </div>
+            <div>
+              <dt><kbd>P</kbd></dt>
+              <dd data-i18n="shortcutPause">Pause or resume</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p data-i18n="footer">
+        Made with HTML, CSS and JavaScript. Every puzzle has a unique solution.
+      </p>
+    </footer>
+
+    <!-- Screen reader announcements -->
+    <div
+      id="live-region"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <dialog
+      id="new-game-dialog"
+      class="dialog"
+      aria-labelledby="new-game-title"
+    >
+      <form method="dialog" class="dialog__content">
+        <h2
+          id="new-game-title"
+          class="dialog__title"
+          data-i18n="chooseDifficulty"
+        >
+          Choose a difficulty
+        </h2>
+        <fieldset class="difficulty-options">
+          <legend class="visually-hidden" data-i18n="difficulty">
+            Difficulty
+          </legend>
+          <label class="difficulty-option"
+            ><input type="radio" name="difficulty" value="easy" /><span
+              class="difficulty-option__dots"
+              aria-hidden="true"
+              data-level="1"
+            ></span
+            ><span data-i18n="easy">Easy</span></label
+          >
+          <label class="difficulty-option"
+            ><input
+              type="radio"
+              name="difficulty"
+              value="medium"
+              checked
+            /><span
+              class="difficulty-option__dots"
+              aria-hidden="true"
+              data-level="2"
+            ></span
+            ><span data-i18n="medium">Medium</span></label
+          >
+          <label class="difficulty-option"
+            ><input type="radio" name="difficulty" value="hard" /><span
+              class="difficulty-option__dots"
+              aria-hidden="true"
+              data-level="3"
+            ></span
+            ><span data-i18n="hard">Hard</span></label
+          >
+          <label class="difficulty-option"
+            ><input type="radio" name="difficulty" value="expert" /><span
+              class="difficulty-option__dots"
+              aria-hidden="true"
+              data-level="4"
+            ></span
+            ><span data-i18n="expert">Expert</span></label
+          >
+        </fieldset>
+        <div class="dialog__actions">
+          <button
+            class="button button--ghost"
+            type="submit"
+            value="cancel"
+            data-i18n="cancel"
+          >
+            Cancel
+          </button>
+          <button
+            class="button button--primary"
+            type="submit"
+            value="start"
+            data-i18n="start"
+          >
+            Start
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="result-dialog"
+      class="dialog dialog--result"
+      aria-labelledby="result-title"
+      aria-describedby="result-message"
+    >
+      <form method="dialog" class="dialog__content">
+        <div id="result-icon" class="dialog__icon" aria-hidden="true"></div>
+        <h2 id="result-title" class="dialog__title"></h2>
+        <p id="result-message" class="dialog__message"></p>
+        <div class="dialog__actions">
+          <button
+            id="result-restart"
+            class="button button--ghost"
+            type="submit"
+            value="restart"
+            data-i18n="restart"
+          >
+            Restart
+          </button>
+          <button
+            class="button button--primary"
+            type="submit"
+            value="new"
+            data-i18n="newGame"
+            autofocus
+          >
+            New game
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Shown by js/pwa.js when a new version of the app has been downloaded -->
+    <div id="update-banner" class="update-banner" role="status" hidden>
+      <p class="update-banner__text" data-i18n="updateAvailable">
+        A new version is available.
+      </p>
+      <div class="update-banner__actions">
+        <button
+          id="update-dismiss"
+          class="button button--ghost button--small"
+          type="button"
+          data-i18n="close"
+        >
+          Close
+        </button>
+        <button
+          id="update-button"
+          class="button button--primary button--small"
+          type="button"
+          data-i18n="updateNow"
+        >
+          Update
+        </button>
+      </div>
+    </div>
+
+    <script src="js/i18n.min.js"></script>
+    <script src="js/sudoku-engine.min.js"></script>
+    <script src="js/app.min.js"></script>
+    <script src="js/pwa.min.js"></script>
+  </body>
+</html>

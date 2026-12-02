@@ -1,6 +1,10 @@
 MIT License
 
+<<<<<<< HEAD
 Copyright (c) 2026 gpaol
+=======
+Copyright (c) 2026 Paolo Gaetano
+>>>>>>> 5351d42 (feat: add Progressive Web App (PWA) support with service worker and manifest)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
