@@ -14,6 +14,7 @@ const I18n = (() => {
   const translations = {
     en: {
       appTitle: 'Sudoku',
+      tagline: 'Train your mind, one square at a time',
       metaDescription: 'Play Sudoku online with four difficulty levels, notes, hints and keyboard support.',
       boardInstructions: 'Use the arrow keys to move, 1 to 9 to fill a cell, Delete to erase and N to toggle notes.',
       digitSelected: 'Number {digit} selected. Select empty cells to place it.',
@@ -28,6 +29,9 @@ const I18n = (() => {
       mouseWheel: 'Mouse wheel',
       shortcutWheel: 'Change the selected number or pick the eraser (over the board)',
       installApp: 'Install app',
+      printPuzzle: 'Print puzzle',
+      printRules: 'Fill every row, column and 3×3 box with the digits 1 to 9.',
+      shortcutPrint: 'Print the puzzle',
       updateAvailable: 'A new version is available.',
       updateNow: 'Update',
       skipToBoard: 'Skip to game board',
@@ -100,6 +104,7 @@ const I18n = (() => {
     },
     it: {
       appTitle: 'Sudoku',
+      tagline: 'Allena la mente, una casella alla volta',
       metaDescription: 'Gioca a Sudoku online con quattro livelli di difficoltà, note, suggerimenti e supporto da tastiera.',
       boardInstructions: 'Usa le frecce per spostarti, i tasti da 1 a 9 per riempire una cella, Canc per cancellare e N per le note.',
       digitSelected: 'Numero {digit} selezionato. Seleziona le celle vuote per inserirlo.',
@@ -114,6 +119,9 @@ const I18n = (() => {
       mouseWheel: 'Rotella del mouse',
       shortcutWheel: 'Cambia il numero selezionato o scegli la gomma (sopra la griglia)',
       installApp: 'Installa l\'app',
+      printPuzzle: 'Stampa il puzzle',
+      printRules: 'Riempi ogni riga, colonna e riquadro 3×3 con le cifre da 1 a 9.',
+      shortcutPrint: 'Stampa il puzzle',
       updateAvailable: 'È disponibile una nuova versione.',
       updateNow: 'Aggiorna',
       skipToBoard: 'Vai alla griglia di gioco',
@@ -186,6 +194,7 @@ const I18n = (() => {
     },
     es: {
       appTitle: 'Sudoku',
+      tagline: 'Entrena tu mente, casilla a casilla',
       metaDescription: 'Juega al Sudoku en línea con cuatro niveles de dificultad, notas, pistas y soporte de teclado.',
       boardInstructions: 'Usa las flechas para moverte, del 1 al 9 para rellenar una celda, Supr para borrar y N para las notas.',
       digitSelected: 'Número {digit} seleccionado. Selecciona celdas vacías para colocarlo.',
@@ -200,6 +209,9 @@ const I18n = (() => {
       mouseWheel: 'Rueda del ratón',
       shortcutWheel: 'Cambiar el número seleccionado o elegir la goma (sobre el tablero)',
       installApp: 'Instalar la app',
+      printPuzzle: 'Imprimir el puzle',
+      printRules: 'Rellena cada fila, columna y cuadro de 3×3 con los dígitos del 1 al 9.',
+      shortcutPrint: 'Imprimir el puzle',
       updateAvailable: 'Hay una nueva versión disponible.',
       updateNow: 'Actualizar',
       skipToBoard: 'Ir al tablero de juego',
@@ -272,6 +284,7 @@ const I18n = (() => {
     },
     fr: {
       appTitle: 'Sudoku',
+      tagline: 'Entraînez votre esprit, case après case',
       metaDescription: 'Jouez au Sudoku en ligne avec quatre niveaux de difficulté, des notes, des indices et le support du clavier.',
       boardInstructions: 'Utilisez les flèches pour vous déplacer, 1 à 9 pour remplir une case, Suppr pour effacer et N pour les notes.',
       digitSelected: 'Chiffre {digit} sélectionné. Sélectionnez des cases vides pour le placer.',
@@ -286,6 +299,9 @@ const I18n = (() => {
       mouseWheel: 'Molette de la souris',
       shortcutWheel: 'Changer le chiffre sélectionné ou choisir la gomme (sur la grille)',
       installApp: 'Installer l\'application',
+      printPuzzle: 'Imprimer la grille',
+      printRules: 'Remplissez chaque ligne, colonne et bloc 3×3 avec les chiffres de 1 à 9.',
+      shortcutPrint: 'Imprimer la grille',
       updateAvailable: 'Une nouvelle version est disponible.',
       updateNow: 'Mettre à jour',
       skipToBoard: 'Aller à la grille de jeu',
@@ -358,6 +374,7 @@ const I18n = (() => {
     },
     de: {
       appTitle: 'Sudoku',
+      tagline: 'Trainiere deinen Geist, Feld für Feld',
       metaDescription: 'Spiele Sudoku online mit vier Schwierigkeitsstufen, Notizen, Hinweisen und Tastaturunterstützung.',
       boardInstructions: 'Pfeiltasten zum Bewegen, 1 bis 9 zum Ausfüllen, Entf zum Löschen und N für Notizen.',
       digitSelected: 'Ziffer {digit} ausgewählt. Wähle leere Zellen, um sie einzutragen.',
@@ -372,6 +389,9 @@ const I18n = (() => {
       mouseWheel: 'Mausrad',
       shortcutWheel: 'Ziffer ändern oder Radiergummi wählen (über dem Spielfeld)',
       installApp: 'App installieren',
+      printPuzzle: 'Rätsel drucken',
+      printRules: 'Fülle jede Zeile, jede Spalte und jeden 3×3-Block mit den Ziffern 1 bis 9.',
+      shortcutPrint: 'Rätsel drucken',
       updateAvailable: 'Eine neue Version ist verfügbar.',
       updateNow: 'Aktualisieren',
       skipToBoard: 'Zum Spielfeld springen',
@@ -444,6 +464,7 @@ const I18n = (() => {
     },
     pt: {
       appTitle: 'Sudoku',
+      tagline: 'Treine a sua mente, uma casa de cada vez',
       metaDescription: 'Jogue Sudoku online com quatro níveis de dificuldade, notas, dicas e suporte a teclado.',
       boardInstructions: 'Use as setas para mover, 1 a 9 para preencher uma célula, Delete para apagar e N para as notas.',
       digitSelected: 'Número {digit} selecionado. Selecione células vazias para inseri-lo.',
@@ -458,6 +479,9 @@ const I18n = (() => {
       mouseWheel: 'Roda do mouse',
       shortcutWheel: 'Alterar o número selecionado ou escolher a borracha (sobre o tabuleiro)',
       installApp: 'Instalar o app',
+      printPuzzle: 'Imprimir o puzzle',
+      printRules: 'Preencha cada linha, coluna e caixa 3×3 com os dígitos de 1 a 9.',
+      shortcutPrint: 'Imprimir o puzzle',
       updateAvailable: 'Uma nova versão está disponível.',
       updateNow: 'Atualizar',
       skipToBoard: 'Ir para o tabuleiro',
@@ -595,7 +619,7 @@ const I18n = (() => {
     });
 
     document.documentElement.lang = currentLanguage;
-    document.title = translate('appTitle');
+    document.title = `${translate('appTitle')} - ${translate('tagline')}`;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute('content', translate('metaDescription'));
   }

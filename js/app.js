@@ -43,6 +43,9 @@
     languageFlag: document.getElementById('language-flag'),
     languageName: document.getElementById('language-name'),
     themeToggle: document.getElementById('theme-toggle'),
+    printButton: document.getElementById('print-button'),
+    printGrid: document.getElementById('print-grid'),
+    printMeta: document.getElementById('print-meta'),
     liveRegion: document.getElementById('live-region')
   };
 
@@ -1190,7 +1193,36 @@
     }
   }
 
+  /* ---------------------------------------------------------------------- */
+  /* Printing                                                               */
+  /* ---------------------------------------------------------------------- */
+
+  /** Fills the print-only sheet with the initial numbers of the puzzle (never the player's entries). */
+  function renderPrintSheet() {
+    if (!game) return;
+    const fragment = document.createDocumentFragment();
+    for (let index = 0; index < CELL_COUNT; index++) {
+      const cell = document.createElement('div');
+      cell.className = 'print-cell';
+      if (getColumn(index) % 3 === 2 && getColumn(index) < SIZE - 1) cell.classList.add('print-cell--box-end-column');
+      if (getRow(index) % 3 === 2 && getRow(index) < SIZE - 1) cell.classList.add('print-cell--box-end-row');
+      if (game.puzzle[index]) cell.textContent = String(game.puzzle[index]);
+      fragment.appendChild(cell);
+    }
+    elements.printGrid.replaceChildren(fragment);
+    elements.printMeta.textContent = `${I18n.t(game.difficulty)} · ${new Date().toLocaleDateString(I18n.getLanguage())}`;
+  }
+
+  function printPuzzle() {
+    renderPrintSheet();
+    window.print();
+  }
+
   function bindEvents() {
+    elements.printButton.addEventListener('click', printPuzzle);
+    // Also covers Ctrl+P and the browser's Print menu entry.
+    window.addEventListener('beforeprint', renderPrintSheet);
+
     elements.board.addEventListener('click', (event) => {
       const cell = event.target.closest('.cell');
       if (cell) handleCellClick(Number(cell.dataset.index));

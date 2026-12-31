@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-31
+
+### Added
+
+- Print button in the header (and <kbd>Ctrl</kbd> + <kbd>P</kbd>) that prints the current puzzle with only its initial numbers, so it can be solved on paper. The sheet shows the difficulty and date, is always black on white regardless of the theme, and is translated in all supported languages.
+
+### Changed
+
+- The page title (browser tab, bookmarks, installed app window) is now "Sudoku - Train your mind, one square at a time", translated in every supported language. The same slogan appears under the title on the printed sheet.
+- A new game (and a restart) now selects the first cell, in reading order, that holds the lowest digit of the puzzle, instead of the first empty cell. That digit also becomes the selected number, so it is ready to be placed (cursor, number pad and highlights).
+
 ## [1.0.1] - 2026-12-31
 
 ### Fixed
@@ -33,5 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IIS configuration (`web.config`) with the `.webmanifest` MIME type.
 - English documentation, screenshots and MIT license.
 
+[1.1.0]: https://github.com/gpaol/sudoku/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/gpaol/sudoku/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/gpaol/sudoku/releases/tag/v1.0.0

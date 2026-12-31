@@ -54,6 +54,7 @@
 - Highlighting of the selected row, column, box and of every cell with the same number.
 - Remaining count for each number on the number pad.
 - Automatic save: the game, settings, language and theme are restored after a reload.
+- **Print to play on paper**: the Print button (or <kbd>Ctrl</kbd> + <kbd>P</kbd>) prints a clean, black-and-white sheet with only the initial numbers of the current puzzle, whatever the theme.
 
 **Fast input**
 
@@ -151,6 +152,7 @@ Clicking a wrong number clears it.
 | <kbd>H</kbd> | Reveal a hint |
 | <kbd>P</kbd> | Pause or resume |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Undo the last move |
+| <kbd>Ctrl</kbd> + <kbd>P</kbd> | Print the puzzle (initial numbers only) |
 
 ## Difficulty levels
 

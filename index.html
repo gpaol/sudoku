@@ -11,7 +11,10 @@
     <meta name="theme-color" content="#4f46e5" />
     <meta name="author" content="Paolo Gaetano" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sudoku" />
+    <meta
+      property="og:title"
+      content="Sudoku - Train your mind, one square at a time"
+    />
     <meta
       property="og:description"
       content="A modern, accessible and multilingual Sudoku game with four difficulty levels."
@@ -22,7 +25,7 @@
       content="https://gpaol.github.io/sudoku/docs/screenshots/desktop-light.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Sudoku</title>
+    <title>Sudoku - Train your mind, one square at a time</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link
@@ -129,6 +132,28 @@
             ></ul>
           </div>
 
+          <button
+            id="print-button"
+            class="icon-button"
+            type="button"
+            aria-label="Print puzzle"
+            title="Print puzzle"
+            data-i18n-aria-label="printPuzzle"
+            data-i18n-title="printPuzzle"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 9V3h12v6" />
+              <path
+                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+              />
+              <rect x="6" y="14" width="12" height="7" />
+            </svg>
+          </button>
           <button
             id="theme-toggle"
             class="icon-button"
@@ -411,6 +436,10 @@
               <dd data-i18n="shortcutUndo">Undo last move</dd>
             </div>
             <div>
+              <dt><kbd>Ctrl</kbd> + <kbd>P</kbd></dt>
+              <dd data-i18n="shortcutPrint">Print the puzzle</dd>
+            </div>
+            <div>
               <dt><kbd>H</kbd></dt>
               <dd data-i18n="shortcutHint">Reveal a hint</dd>
             </div>
@@ -428,6 +457,21 @@
         Made with HTML, CSS and JavaScript. Every puzzle has a unique solution.
       </p>
     </footer>
+
+    <!-- Paper version of the puzzle (initial numbers only); filled by js/app.js and shown only when printing -->
+    <section id="print-sheet" class="print-sheet">
+      <header class="print-sheet__header">
+        <p class="print-sheet__title" data-i18n="appTitle">Sudoku</p>
+        <p class="print-sheet__tagline" data-i18n="tagline">
+          Train your mind, one square at a time
+        </p>
+        <p id="print-meta" class="print-sheet__meta"></p>
+      </header>
+      <div id="print-grid" class="print-grid"></div>
+      <p class="print-sheet__rules" data-i18n="printRules">
+        Fill every row, column and 3×3 box with the digits 1 to 9.
+      </p>
+    </section>
 
     <!-- Screen reader announcements -->
     <div

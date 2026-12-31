@@ -6,7 +6,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'v1.0.1';
+const CACHE_VERSION = 'v1.1.0';
 const CACHE_NAME = `sudoku-${CACHE_VERSION}`;
 
 /** Files required to run the game offline (paths relative to the service worker scope). */

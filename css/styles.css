@@ -1323,6 +1323,11 @@ kbd {
 
   .app-header__inner {
     gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .header-actions {
+    gap: 0.25rem;
   }
 
   .status-bar,
@@ -1392,16 +1397,108 @@ kbd {
   }
 }
 
+/* Paper version of the puzzle: hidden on screen, the only visible content when printing. */
+.print-sheet {
+  display: none;
+}
+
+@page {
+  margin: 15mm;
+}
+
 @media print {
-  .app-header,
-  .controls-panel,
-  .status-bar,
-  .app-footer,
-  .skip-link {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body > :not(.print-sheet) {
     display: none !important;
   }
 
-  .board {
-    box-shadow: none;
+  .print-sheet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8mm;
+    font-family: var(--font-sans);
+    color: #000;
+    background: #fff;
+  }
+
+  .print-sheet__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2mm;
+  }
+
+  .print-sheet__title {
+    margin: 0;
+    font-size: 28pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .print-sheet__tagline {
+    margin: 0;
+    font-size: 13pt;
+    font-style: italic;
+    color: #333;
+  }
+
+  .print-sheet__meta {
+    margin: 0;
+    font-size: 12pt;
+    color: #333;
+  }
+
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    box-sizing: border-box;
+    width: min(100%, 170mm);
+    aspect-ratio: 1;
+    border: 0.7mm solid #000;
+    break-inside: avoid;
+  }
+
+  .print-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-right: 0.2mm solid #555;
+    border-bottom: 0.2mm solid #555;
+    font-size: 24pt;
+    font-weight: 600;
+    line-height: 1;
+    color: #000;
+  }
+
+  .print-cell--box-end-column {
+    border-right: 0.7mm solid #000;
+  }
+
+  .print-cell--box-end-row {
+    border-bottom: 0.7mm solid #000;
+  }
+
+  .print-cell:nth-child(9n) {
+    border-right: 0;
+  }
+
+  .print-cell:nth-last-child(-n + 9) {
+    border-bottom: 0;
+  }
+
+  .print-sheet__rules {
+    margin: 0;
+    font-size: 11pt;
+    color: #333;
+    text-align: center;
   }
 }
