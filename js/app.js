@@ -63,21 +63,31 @@
   /* Game state                                                             */
   /* ---------------------------------------------------------------------- */
 
+  /** Returns the first cell (reading order) holding the lowest digit of the puzzle. */
+  function findInitialSelection(puzzle) {
+    for (let digit = 1; digit <= SIZE; digit++) {
+      const index = puzzle.indexOf(digit);
+      if (index !== -1) return index;
+    }
+    return 0;
+  }
+
   function createGame(difficulty) {
     const { puzzle, solution } = SudokuEngine.generatePuzzle(difficulty);
+    const selected = findInitialSelection(puzzle);
     return {
       difficulty,
       puzzle,
       solution,
       values: puzzle.slice(),
       notes: new Array(CELL_COUNT).fill(0), // Bitmask of pencil marks per cell
-      selected: Math.max(0, puzzle.indexOf(0)),
+      selected,
       notesMode: false,
       mistakes: 0,
       hintsUsed: 0,
       elapsedSeconds: 0,
       status: GameStatus.playing,
-      activeDigit: 0, // Sticky digit placed on every click of an editable cell (0 = none)
+      activeDigit: puzzle[selected], // Sticky digit placed on every click of an editable cell (0 = none)
       history: []
     };
   }
@@ -480,15 +490,16 @@
   /** Restarts the current puzzle from its initial state. */
   function restartGame() {
     if (!game) return;
+    const selected = findInitialSelection(game.puzzle);
     Object.assign(game, {
       values: game.puzzle.slice(),
       notes: new Array(CELL_COUNT).fill(0),
-      selected: Math.max(0, game.puzzle.indexOf(0)),
+      selected,
       mistakes: 0,
       hintsUsed: 0,
       elapsedSeconds: 0,
       status: GameStatus.playing,
-      activeDigit: 0,
+      activeDigit: game.puzzle[selected],
       history: []
     });
     awaitingDigit = false;
