@@ -34,6 +34,7 @@
 - [Accessibility](#accessibility)
 - [Project structure](#project-structure)
 - [Architecture](#architecture)
+- [Changelog](#changelog)
 - [Deploying to GitHub Pages](#deploying-to-github-pages)
 - [Installing the app](#installing-the-app)
 - [Browser support](#browser-support)
@@ -187,25 +188,36 @@ The language is detected from the browser culture (`navigator.languages`), falls
 
 ```text
 sudoku/
-├── index.html              # Page markup, dialogs and ARIA structure
+├── index.html              # Page markup, dialogs and ARIA structure (loads the .min assets)
+├── index.min.html          # Minified copy of index.html (cached for offline use)
 ├── manifest.webmanifest    # PWA manifest (name, icons, colors, screenshots)
 ├── sw.js                   # Service worker: offline cache and updates
+├── sw.min.js               # Minified service worker (the one registered by the app)
 ├── web.config              # IIS configuration (MIME types, caching)
 ├── css/
-│   └── styles.css          # Design tokens, themes, layout and components
+│   ├── styles.css          # Design tokens, themes, layout and components
+│   └── styles.min.css      # Minified stylesheet loaded by the page
 ├── js/
 │   ├── sudoku-engine.js    # Puzzle generation, solving and validation (no DOM)
 │   ├── i18n.js             # Translations and language detection
 │   ├── app.js              # Game state, rendering, input and persistence
-│   └── pwa.js              # Service worker registration, install and update UI
+│   ├── pwa.js              # Service worker registration, install and update UI
+│   └── *.min.js            # Minified builds of the four scripts above, loaded by the page
 ├── icons/                  # App icons (SVG sources and PNG sizes)
 ├── images/
 │   └── flags/              # SVG flags for the language menu
 ├── docs/
 │   └── screenshots/        # Images used in this README and in the manifest
-├── LICENSE
+├── .editorconfig           # Editor settings (indentation, line endings)
+├── .gitattributes          # Git line-ending rules
+├── .gitignore              # Files excluded from version control
+├── .nojekyll               # Tells GitHub Pages to serve files as they are
+├── CHANGELOG.md            # Release notes for every version
+├── LICENSE                 # MIT license
 └── README.md
 ```
+
+The non-minified files are the readable sources. Whenever you change one of them, regenerate its `.min` counterpart: the page and the service worker load and cache the minified versions.
 
 ## Architecture
 
@@ -227,6 +239,10 @@ Data saved in `localStorage`:
 | `sudoku.language` | Chosen language |
 | `sudoku.theme` | Chosen theme (`light` / `dark`) |
 
+## Changelog
+
+All notable changes are listed in [CHANGELOG.md](CHANGELOG.md). The current version is **1.0.1**.
+
 ## Deploying to GitHub Pages
 
 1. Push the repository to GitHub.
@@ -241,7 +257,7 @@ The `.nojekyll` file tells GitHub Pages to serve the files as they are.
 Copy the repository content to the site folder. The included [`web.config`](web.config):
 
 - registers the `.webmanifest` MIME type (`application/manifest+json`): **IIS returns 404 for it by default**, which prevents installation and offline mode;
-- disables client caching for `sw.js`, `index.html` and the manifest so new releases are detected immediately.
+- disables client caching for `sw.min.js`, `index.html` and the manifest so new releases are detected immediately.
 
 The site must be served over **HTTPS** with a valid certificate.
 
@@ -251,7 +267,8 @@ The service worker serves the game from a versioned cache. When you publish chan
 
 1. Increase `CACHE_VERSION` in [`sw.js`](sw.js) and keep the corresponding version in `sw.min.js` in sync (for example `v1.0.0` → `v1.1.0`).
 2. If you add a new file needed offline, also add it to the `APP_SHELL` list in both service-worker files.
-3. Push to `main`. Returning players see a *"A new version is available"* banner and get the update with one click; their saved game is kept.
+3. Add a section for the new version to [CHANGELOG.md](CHANGELOG.md).
+4. Push to `main` and tag the release (for example `git tag v1.0.1 && git push origin v1.0.1`). Returning players see a *"A new version is available"* banner and get the update with one click; their saved game is kept.
 
 ## Installing the app
 
